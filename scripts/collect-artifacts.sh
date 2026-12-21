@@ -37,7 +37,7 @@ fi
 echo "[*] Places artifacts into the correct place"
 
 set -x
-${CABAL_PLAN} list-bins | grep -v hsc2hs | grep -v tasty | while read -r TARG; do
+${CABAL_PLAN} list-bins | grep '^type-natural:' | while read -r TARG; do
     COMPONENT=$(echo "${TARG}" | awk '{ print $1 }')
     BIN=$(echo "${TARG}" | awk '{ print $2 }')
     TYPE=$(echo "${COMPONENT}" | cut -d':' -f2)
